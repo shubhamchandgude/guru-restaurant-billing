@@ -2,14 +2,16 @@ import { useState } from 'react'
 import { Icon } from './Icon'
 import type { ViewName } from './Sidebar'
 import { useAppSelector } from '../store/hooks'
+import { DEMO_CREDENTIALS } from '../auth'
 
 type TopbarProps = {
   view: ViewName
   search: string
   onSearch: (value: string) => void
+  onLogout: () => void
 }
 
-export function Topbar({ view, search, onSearch }: TopbarProps) {
+export function Topbar({ view, search, onSearch, onLogout }: TopbarProps) {
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const orders = useAppSelector(state => state.orders.orders)
@@ -47,14 +49,14 @@ export function Topbar({ view, search, onSearch }: TopbarProps) {
           )}
         </div>
         <div className="popover-anchor">
-          <button className="avatar" aria-label="Open profile menu" onClick={() => { setProfileOpen(value => !value); setNotificationsOpen(false) }}>
-            {restaurantName.slice(0, 2).toUpperCase()}
+          <button className="avatar" aria-label="Open user profile menu" onClick={() => { setProfileOpen(value => !value); setNotificationsOpen(false) }}>
+            <Icon name="user" size={20} />
           </button>
           {profileOpen && (
             <div className="header-popover profile">
               <strong>{restaurantName}</strong>
-              <p>Restaurant Manager</p>
-              <button onClick={() => setProfileOpen(false)}>Close menu</button>
+              <p>Signed in as {DEMO_CREDENTIALS.email}</p>
+              <button onClick={() => { setProfileOpen(false); onLogout() }}>Sign out</button>
             </div>
           )}
         </div>

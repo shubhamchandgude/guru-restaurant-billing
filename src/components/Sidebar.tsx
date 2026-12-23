@@ -18,8 +18,8 @@ const links: Array<{ label: ViewName; icon: string }> = [
 export function Sidebar({ active, onChange }: SidebarProps) {
   return (
     <aside className="sidebar">
-      <button className="brand" aria-label="The Food Point home" onClick={() => onChange('Overview')}>
-        <span className="brand-mark">T</span>
+      <button className="brand" aria-label="GURU Restaurant Billing home" onClick={() => onChange('Overview')}>
+        <span className="brand-mark">G</span>
       </button>
       <nav>
         {links.map(link => (

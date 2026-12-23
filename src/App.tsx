@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import './App.css'
+import { isDemoSessionActive, signOutFromDemoSession } from './auth'
+import { LoginScreen } from './components/LoginScreen'
 import { Sidebar, type ViewName } from './components/Sidebar'
 import { Topbar } from './components/Topbar'
 import { MenuCatalog } from './components/MenuCatalog'
@@ -12,6 +14,7 @@ import type { Order } from './store/ordersSlice'
 import { type ReportPeriod } from './utils'
 
 function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(isDemoSessionActive)
   const [view, setView] = useState<ViewName>('Overview')
   const [search, setSearch] = useState('')
   const [reportPeriod, setReportPeriod] = useState<ReportPeriod>('Today')
@@ -24,11 +27,23 @@ function App() {
     dispatch(toggleMenuAvailability(id))
   }
 
+  if (!isAuthenticated) {
+    return <LoginScreen onLogin={() => setIsAuthenticated(true)} />
+  }
+
   return (
     <div className="app-shell">
       <Sidebar active={view} onChange={value => { setView(value); setSearch('') }} />
       <main className="workspace">
-        <Topbar view={view} search={search} onSearch={setSearch} />
+        <Topbar
+          view={view}
+          search={search}
+          onSearch={setSearch}
+          onLogout={() => {
+            signOutFromDemoSession()
+            setIsAuthenticated(false)
+          }}
+        />
         {view === 'Overview' && (
           <OverviewView
             items={items}
