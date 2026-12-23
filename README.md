@@ -49,7 +49,13 @@ npm run preview
 
 ## Deployment
 
-The `main` branch is configured to deploy to GitHub Pages using `.github/workflows/deploy.yml`. The workflow builds the app and publishes `dist/`; the Vite base path is configured for this repository. Ensure GitHub Pages is enabled with GitHub Actions as its source in repository settings.
+The `main` branch is configured to deploy to GitHub Pages using `.github/workflows/deploy.yml`. The workflow builds the app and publishes `dist/`; the Vite base path is configured for this repository.
+
+To enable deployment in GitHub:
+
+1. Open the repository's **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions** and save.
+3. Check the **Actions** tab for the "Deploy to GitHub Pages" workflow. A successful run publishes the site at the application URL above.
 
 ## Project structure
 
