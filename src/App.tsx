@@ -10,11 +10,8 @@ import { addItem, changeQuantity, clearCart } from './store/cartSlice'
 import { toggleAvailability as toggleMenuAvailability } from './store/menuSlice'
 import type { Order } from './store/ordersSlice'
 import { type ReportPeriod } from './utils'
-import { isDemoSessionActive, signInWithDemoCredentials, signOutDemoSession } from './auth'
-import { LoginScreen } from './components/LoginScreen'
 
 function App() {
-  const [authenticated, setAuthenticated] = useState(isDemoSessionActive)
   const [view, setView] = useState<ViewName>('Overview')
   const [search, setSearch] = useState('')
   const [reportPeriod, setReportPeriod] = useState<ReportPeriod>('Today')
@@ -27,24 +24,11 @@ function App() {
     dispatch(toggleMenuAvailability(id))
   }
 
-  const handleLogin = (email: string, password: string) => {
-    const success = signInWithDemoCredentials(email, password)
-    if (success) setAuthenticated(true)
-    return success
-  }
-
-  const handleLogout = () => {
-    signOutDemoSession()
-    setAuthenticated(false)
-  }
-
-  if (!authenticated) return <LoginScreen onLogin={handleLogin} />
-
   return (
     <div className="app-shell">
       <Sidebar active={view} onChange={value => { setView(value); setSearch('') }} />
       <main className="workspace">
-        <Topbar view={view} search={search} onSearch={setSearch} onLogout={handleLogout} />
+        <Topbar view={view} search={search} onSearch={setSearch} />
         {view === 'Overview' && (
           <OverviewView
             items={items}

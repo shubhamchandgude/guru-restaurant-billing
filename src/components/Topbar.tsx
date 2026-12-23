@@ -7,10 +7,9 @@ type TopbarProps = {
   view: ViewName
   search: string
   onSearch: (value: string) => void
-  onLogout: () => void
 }
 
-export function Topbar({ view, search, onSearch, onLogout }: TopbarProps) {
+export function Topbar({ view, search, onSearch }: TopbarProps) {
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const orders = useAppSelector(state => state.orders.orders)
@@ -55,7 +54,7 @@ export function Topbar({ view, search, onSearch, onLogout }: TopbarProps) {
             <div className="header-popover profile">
               <strong>{restaurantName}</strong>
               <p>Restaurant Manager</p>
-              <button onClick={() => { setProfileOpen(false); onLogout() }}>Sign out</button>
+              <button onClick={() => setProfileOpen(false)}>Close menu</button>
             </div>
           )}
         </div>
